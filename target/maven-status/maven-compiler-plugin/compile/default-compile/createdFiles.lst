@@ -1,0 +1,8 @@
+com/dev/launcher/CodeEditorUtils.class
+com/dev/launcher/scanner/ProjectScanner.class
+com/dev/launcher/scanner/ProjectScanner$1.class
+com/dev/launcher/Main.class
+com/dev/launcher/ui/ProjectRow.class
+com/dev/launcher/Launcher.class
+com/dev/launcher/scanner/PortExtractor.class
+com/dev/launcher/os/SystemOS.class

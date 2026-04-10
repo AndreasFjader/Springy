@@ -1,0 +1,23 @@
+.root {
+    -fx-base: #1e1e1e;
+    -fx-control-inner-background: #1e1e1e;
+    -fx-text-base-color: white;
+}
+
+.button {
+    -fx-background-color: #3c3f41;
+    -fx-text-fill: white;
+    -fx-border-color: #555;
+    -fx-border-radius: 3;
+    -fx-padding: 5 15 5 15;
+    -fx-stroke: black;
+    -fx-stroke-width: 1px;
+}
+
+.button:hover {
+    -fx-background-color: #4b4d4f;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+}
