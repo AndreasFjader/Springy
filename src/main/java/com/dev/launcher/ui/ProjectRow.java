@@ -1,10 +1,8 @@
 package com.dev.launcher.ui;
 
 import com.dev.launcher.CodeEditorUtils;
-import java.nio.file.Path;
-
 import com.dev.launcher.scanner.PortExtractor;
-import javafx.geometry.HPos;
+import java.nio.file.Path;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.CacheHint;
