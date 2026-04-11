@@ -17,6 +17,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.Stage;
@@ -40,11 +41,26 @@ public class Main extends Application {
 
     SplitPane splitPane = new SplitPane();
     splitPane.setOrientation(Orientation.HORIZONTAL);
+    splitPane.getStyleClass().add("split-pane");
+
+    StackPane controlWrapper = new StackPane();
+    controlWrapper.setPadding(new Insets(15, 7.5, 15, 15));
+    controlWrapper.getStyleClass().add("control-wrapper");
+    controlWrapper.setMinWidth(310);
+    controlWrapper.setMaxWidth(310);
+    controlWrapper.setPrefWidth(310);
+
+    StackPane dashboardWrapper = new StackPane();
+    dashboardWrapper.setPadding(new Insets(15, 15, 15, 7.5));
+    dashboardWrapper.getStyleClass().add("dashboard-wrapper");
 
     VBox controlPanel = createControlPanel();
     VBox dashboardPanel = createDashboardPanel();
 
-    splitPane.getItems().addAll(controlPanel, dashboardPanel);
+    controlWrapper.getChildren().add(controlPanel);
+    dashboardWrapper.getChildren().add(dashboardPanel);
+
+    splitPane.getItems().addAll(controlWrapper, dashboardWrapper);
     splitPane.setDividerPositions(0.25f);
 
     Scene scene = new Scene(splitPane, 800, 600);
@@ -95,23 +111,29 @@ public class Main extends Application {
   }
 
   private VBox createControlPanel() {
-    VBox controlPanel = new VBox();
-    controlPanel.setPadding(new Insets(25));
-    controlPanel.getStylesheets().add("control-panel");
-    controlPanel.setMinWidth(250);
+    VBox controlPanel = new VBox(15);
+    controlPanel.setPadding(new Insets(20));
+    controlPanel.getStyleClass().add("control-panel");
+    controlPanel.setMinWidth(280);
+    controlPanel.setPrefWidth(280);
+    controlPanel.setMaxWidth(280);
 
     Label title = new Label("CONTROL PANEL");
     title.getStyleClass().add("control-panel-title");
 
-    Label actionsHeader = new Label("Actions");
-    actionsHeader.getStyleClass().add("control-panel-actions-header");
+    Label actionsHeader = new Label("ACTIONS");
+    actionsHeader.getStyleClass().add("control-panel-inner-headers");
 
-    VBox actionsGroup = new VBox(10, selectDirButton, refreshButton);
+    VBox actionsGroup = new VBox(10, actionsHeader, selectDirButton, refreshButton);
     actionsGroup.setAlignment(Pos.CENTER_LEFT);
+    actionsGroup.getStyleClass().add("control-panel-actions-group");
 
-    VBox settingsGroup = new VBox(10);
-    Region spacer = new Region();
-    VBox.setVgrow(spacer, Priority.ALWAYS);
+    Label settingsHeader = new Label("SETTINGS");
+    settingsHeader.getStyleClass().add("control-panel-inner-headers");
+
+    VBox settingsGroup = new VBox(10, settingsHeader);
+    settingsGroup.setAlignment(Pos.CENTER_LEFT);
+    settingsGroup.getStyleClass().add("control-panel-settings-group");
 
     Label monorepoPathLabel = new Label("Monorepo: (Not selected)");
     monorepoPathLabel.getStyleClass().add("control-panel-monorepo-path");
@@ -122,12 +144,14 @@ public class Main extends Application {
 
     VBox statusGroup = new VBox(5, monorepoPathLabel, scanStatusLabel);
 
+    Region spacer = new Region();
+    VBox.setVgrow(spacer, Priority.ALWAYS);
+
     controlPanel
         .getChildren()
         .addAll(
             title,
             new Separator(),
-            actionsHeader,
             actionsGroup,
             new Separator(),
             settingsGroup,

@@ -1,7 +1,7 @@
 .root {
     -fx-base: #1e1e1e;
-    -fx-control-inner-background: #1e1e1e;
     -fx-text-base-color: white;
+    -fx-font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 .button {
@@ -20,4 +20,81 @@
 
 .scroll-pane {
     -fx-background-color: transparent;
+}
+
+.split-pane *.split-pane-divider {
+    -fx-background-color: #333;
+    -fx-padding: 0 1 0 1;
+}
+
+.control-wrapper {
+    -fx-background-color: #1e1e1e;
+    -fx-border-width: 0;
+}
+
+.dashboard-wrapper {
+    -fx-background-color: #1e1e1e;
+    -fx-border-width: 0;
+}
+
+.control-panel {
+    -fx-background-color: #2b2b2b;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #333;
+    -fx-border-width: 1;
+
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.4), 10, 0, 0, 3);
+}
+
+.control-panel-actions-group {
+    -fx-background-color: #504747;
+    -fx-background-radius: 8;
+    -fx-padding: 15;
+
+    -fx-border-color: #3e3e3e;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 5, 0, 0, 2);
+}
+
+.control-panel-settings-group {
+    -fx-background-color: #36363c;
+    -fx-background-radius: 8;
+    -fx-padding: 15;
+
+    -fx-border-color: #3e3e3e;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 5, 0, 0, 2);
+}
+
+.dashboard-panel {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1;
+
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.3), 15, 0, 0, 5);
+}
+
+.control-panel-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ecf0f1;
+}
+
+.control-panel-inner-headers {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #95a5a6;
+}
+
+.control-panel-settings-header {
+    -fx-text-fill: #888;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
 }
