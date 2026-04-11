@@ -19,7 +19,7 @@
 }
 
 .scroll-pane {
-    -fx-background-color: transparent;
+    /*-fx-background-color: transparent;*/
 }
 
 .split-pane *.split-pane-divider {
@@ -79,6 +79,12 @@
     -fx-border-width: 1;
 
     -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.3), 15, 0, 0, 5);
+}
+
+.dashboard-panel-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #171717;
 }
 
 .control-panel-title {

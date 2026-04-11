@@ -90,7 +90,7 @@ public class Main extends Application {
   private VBox createDashboardPanel() {
     VBox dashboardPanel = new VBox(15);
     dashboardPanel.setPadding(new Insets(20));
-    dashboardPanel.getStylesheets().add("dashboard-panel");
+    dashboardPanel.getStyleClass().add("dashboard-panel");
 
     Label title = new Label("DASHBOARD");
     title.getStyleClass().add("dashboard-panel-title");
